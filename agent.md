@@ -26,10 +26,8 @@ Baseline test failures (also fail on clean `main`, tracked in README "Known issu
 ## Runtime layout
 
 - `src/index.ts` — composition root: auth → upstream client → MCP registry → routers (`/openai`,
-  `/anthropic`, `/chat`, static `/ui`) → listen. Static dir resolved by
-  `src/utils/runtime-paths.ts:getStaticUiDir()` (works for `src/` dev and `dist/` prod).
-- `src/gemini/` — upstream clients + mappers. `openai-mapper.ts` maps OpenAI ⇄ Gemini;
-  `antigravity-client.ts` streams `v1internal` SSE and tags deltas with `_thought`,
+- `src/index.ts` — composition root: CLI subcommands (`logout`, `switch-account`, `account`) + server startup (auth → upstream client → MCP registry → routers (`/openai`, `/anthropic`, `/chat`, static `/ui`) → listen). Static dir resolved by `src/utils/runtime-paths.ts:getStaticUiDir()` (works for `src/` dev and `dist/` prod).
+- `src/auth/account-manager.ts` — account status, logout (credential cleanup), and account switching.
   `_thinkingStart/_thinkingEnd`, `_thoughtSignature`; `antigravity-request-builder.ts` builds the
   envelope (relocates system prompt into a user turn, reconciles thinking budget vs maxOutputTokens).
 - `src/chat/` — first-party agent loop + session persistence.

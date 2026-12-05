@@ -71,13 +71,21 @@ Global install:
 
 ```bash
 npm install -g github:nurujjamanpollob/gemini-cli-proxy
+# or from a local clone:
+npm run build && npm install -g .
+
 gemini-cli-proxy --port 3456
 ```
 
-On first launch the proxy opens `accounts.google.com`; approve once and restarts are silent.
-Headless machines: `--disable-browser-auth` prints the URL and accepts the code pasted into the
-terminal (a TTY is required for that path; with a browser attached the loopback callback wins).
+Account management:
 
+```bash
+gemini-cli-proxy account                                 # show signed-in accounts
+gemini-cli-proxy logout [--upstream antigravity|code-assist|all]
+gemini-cli-proxy switch-account [--upstream antigravity|code-assist] [--disable-browser-auth]
+```
+
+On first launch the proxy opens `accounts.google.com`; approve once and restarts are silent.
 ### Endpoints
 
 | Surface | URL |
